@@ -248,6 +248,13 @@ class iform_importer_2 implements PrebuiltFormInterface {
         'required' => FALSE,
       ],
       [
+        'name' => 'myImportsPath',
+        'caption' => 'My imports page path',
+        'description' => 'Site-relative path to the user\'s imports summary. Users return here when they cancel a reversal or select Back to My Imports on the reversal tasks page.',
+        'type' => 'text_input',
+        'required' => FALSE,
+      ],
+      [
         'name' => 'fileSelectFormIntro',
         'caption' => 'File select form introduction',
         'group' => 'Instruction texts',
@@ -727,25 +734,6 @@ class iform_importer_2 implements PrebuiltFormInterface {
       }
     }
     return $fixedValues;
-  }
-
-  /**
-   * Asserts that the request contains write tokens in the headers.
-   *
-   * @return array|bool
-   *   Write tokens object, else false and echoes a suitable response.
-   */
-  private static function getAuthFromHeaders() {
-    $headers = getallheaders();
-    if (!empty($headers['Authorization'])) {
-      if (preg_match('/IndiciaTokens (?<auth_token>[a-z0-9]+(:\d+)?)\|(?<nonce>[a-z0-9]+)/', $headers['Authorization'], $matches)) {
-        return [
-          'auth_token' => $matches['auth_token'],
-          'nonce' => $matches['nonce'],
-        ];
-      }
-    }
-    hostsite_access_denied();
   }
 
 }

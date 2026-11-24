@@ -1208,14 +1208,35 @@ jQuery(document).ready(function($) {
    * @param bool includeNotImported
    *   If true, include a parameter in the download link to include records
    *   that aren't yet imported.
+   * @param bool includeAllRows
+   *   If true, download all rows with their import status.
+   * @param bool isPrecheck
+   *   If true, indicates that this is a precheck rather than an actual import.
    */
-  function showFailureMessage(msg, includeNotImported) {
+  function showFailureMessage(msg, includeNotImported, includeAllRows, isPrecheck) {
     const urlSep = indiciaData.getErrorFileUrl.indexOf('?') === -1 ? '?' : '&';
     const includeNotImportedParam = includeNotImported ? '&include-not-imported=true' : '';
-    const fileLink = indiciaData.getErrorFileUrl + urlSep + 'config-id=' + encodeURIComponent(indiciaData.configId) + includeNotImportedParam;
+    const includeAllRowsParam = includeAllRows ? '&include-all-rows=true' : '';
+    const fileLink = indiciaData.getErrorFileUrl + urlSep +
+        'config-id=' + encodeURIComponent(indiciaData.configId) +
+        includeNotImportedParam + includeAllRowsParam + (isPrecheck ? '&precheck=true' : '');
+    const downloadLabel = includeAllRows ? indiciaData.lang.import_helper_2.downloadImportResults : indiciaData.lang.import_helper_2.downloadErrors;
     $('#error-info').append(msg);
-    $('#error-info').append('<div><a class="btn btn-info" download href="' + fileLink + '">' + indiciaData.lang.import_helper_2.downloadErrors + '</a></div>');
+    $('#error-info').append('<div><a class="btn btn-info" download href="' + fileLink + '">' + downloadLabel + '</a></div>');
     $('#error-info').fadeIn();
+  }
+
+  /**
+   * Display information about an incomplete import.
+   */
+  function showIncompleteImport(result, state) {
+    const prefix = state === 'precheck' ? 'incompletePrecheck' : 'incompleteImport';
+    const msg = indiciaData.lang.import_helper_2[prefix + 'Info']
+      .replace('{rowsProcessed}', result.rowsProcessed)
+      .replace('{totalRows}', result.totalRows);
+    $('#current-task').text(indiciaData.lang.import_helper_2[prefix]);
+    $('#import-details-import-another').show();
+    showFailureMessage(msg, true, true, state === 'precheck');
   }
 
   /**
@@ -1332,6 +1353,9 @@ jQuery(document).ready(function($) {
             if (result.status !== 'done') {
               importNextChunk(state);
             }
+            else if (result.rowsProcessed < result.totalRows) {
+              showIncompleteImport(result, state);
+            }
             else {
               // Checks are complete.
               $('#import-details-precheck-done').show();
@@ -1357,6 +1381,8 @@ jQuery(document).ready(function($) {
               .show();
             if (result.status !== 'done') {
               importNextChunk(state);
+            } else if (result.rowsProcessed < result.totalRows) {
+              showIncompleteImport(result, state);
             } else {
               // Import is complete.
               $('#import-details-importing-done').show();
@@ -1388,6 +1414,18 @@ jQuery(document).ready(function($) {
   // Trigger the functionality for the appropriate page.
   if (indiciaData.step === 'fileSelectForm') {
     initFileUploadControl();
+  }
+  else if (indiciaData.step === 'reversalCancelled') {
+    window.location.replace(indiciaData.myImportsUrl);
+  }
+  else if (indiciaData.step === 'reversalTasks') {
+    const url = indiciaData.reversalTasksUrl;
+    if (indiciaData.redirectToReversalTasks) {
+      window.location.replace(url);
+    }
+    else {
+      window.setTimeout(function () { window.location.replace(url); }, 1 * 60 * 1000);
+    }
   }
   else if (indiciaData.step === 'globalValuesForm') {
     // Prevent hidden unrestricted versions of options controls from submitting
@@ -1500,16 +1538,9 @@ jQuery(document).ready(function($) {
   }
   // Code for import reverser.
   // Change the button label depending if user has chosen to abort.
-  // Also change the next import step to be the first step again.
-  $('[name=\"reverse-mode\"').on('change', function() {
-    if ($(this).val() == 'abort_reverse') {
-      $('[name=\"next-import-step\"').val('fileSelectForm');
-      $('#run-reverse').prop('value', indiciaData.lang.import_helper_2.abort);
-    }
-    else {
-      $('[name=\"next-import-step\"').val('reversalResult');
-      $('#run-reverse').prop('value', indiciaData.lang.import_helper_2.continue);
-    };
+  $('#reversal-mode-warning-form input[type="radio"][name="reverse-mode"]').on('change', function() {
+    var labels = indiciaData.lang.import_helper_2;
+    $(this.form).find('#run-reverse').val(this.value === 'abort_reverse' ? labels.abort : labels.queue_reversal);
   });
   // Don't allow reverse to be run until an import has been selected.
   $('#reverse-guid').on('change', function() {
@@ -1520,16 +1551,6 @@ jQuery(document).ready(function($) {
     else {
       $('#run-reverse').prop('disabled', true);
       $('.reverse-instructions-1').hide();
-    }
-  });
-  $('#run-reverse').on('click', function() {
-    // No need to confirm if aborting, as easy to go back.
-    if ($(this).val() != indiciaData.lang.import_helper_2.abort) {
-      if (confirm(indiciaData.lang.import_helper_2.are_you_sure_reverse) == true) {
-        return true;
-      } else {
-        return false;
-      }
     }
   });
 });
