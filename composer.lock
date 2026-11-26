@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d415cc6191a07706c74833658815c5d5",
+    "content-hash": "a360ebc53ea39b659abc26340eeb43c9",
     "packages": [
         {
             "name": "academicpuma/locales",
@@ -6656,16 +6656,16 @@
         },
         {
             "name": "drupal/core",
-            "version": "10.6.22",
+            "version": "10.6.23",
             "source": {
                 "type": "git",
                 "url": "https://github.com/drupal/core.git",
-                "reference": "e775021854e2878f00dafe47f3090b3a1fdbf0ab"
+                "reference": "db2649206f853bb31d2b43018c1cda35bd20160b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/drupal/core/zipball/e775021854e2878f00dafe47f3090b3a1fdbf0ab",
-                "reference": "e775021854e2878f00dafe47f3090b3a1fdbf0ab",
+                "url": "https://api.github.com/repos/drupal/core/zipball/db2649206f853bb31d2b43018c1cda35bd20160b",
+                "reference": "db2649206f853bb31d2b43018c1cda35bd20160b",
                 "shasum": ""
             },
             "require": {
@@ -6826,14 +6826,14 @@
             ],
             "description": "Drupal is an open source content management platform powering millions of websites and applications.",
             "support": {
-                "source": "https://github.com/drupal/core/tree/10.6.22"
+                "source": "https://github.com/drupal/core/tree/10.6.23"
             },
-            "time": "2026-11-18T14:44:58+00:00",
-            "published-time": "2026-11-18T17:17:31+00:00"
+            "time": "2026-11-25T16:43:28+00:00",
+            "published-time": "2026-11-25T17:35:30+00:00"
         },
         {
             "name": "drupal/core-composer-scaffold",
-            "version": "10.6.22",
+            "version": "10.6.23",
             "source": {
                 "type": "git",
                 "url": "https://github.com/drupal/core-composer-scaffold.git",
@@ -6877,14 +6877,14 @@
                 "drupal"
             ],
             "support": {
-                "source": "https://github.com/drupal/core-composer-scaffold/tree/10.6.22"
+                "source": "https://github.com/drupal/core-composer-scaffold/tree/10.6.23"
             },
             "time": "2024-08-22T14:31:30+00:00",
-            "published-time": "2026-11-18T17:18:36+00:00"
+            "published-time": "2026-11-25T17:36:41+00:00"
         },
         {
             "name": "drupal/core-project-message",
-            "version": "10.6.22",
+            "version": "10.6.23",
             "source": {
                 "type": "git",
                 "url": "https://github.com/drupal/core-project-message.git",
@@ -6922,20 +6922,20 @@
                 "source": "https://github.com/drupal/core-project-message/tree/11.1.10"
             },
             "time": "2023-07-24T07:55:25+00:00",
-            "published-time": "2026-11-18T17:18:04+00:00"
+            "published-time": "2026-11-25T17:36:06+00:00"
         },
         {
             "name": "drupal/core-recommended",
-            "version": "10.6.22",
+            "version": "10.6.23",
             "source": {
                 "type": "git",
                 "url": "https://github.com/drupal/core-recommended.git",
-                "reference": "95a684ce2e8a0320f9295744b692c456b665c90b"
+                "reference": "d80a6d185166bfd4526d16b1ccd2531afc88ec12"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/drupal/core-recommended/zipball/95a684ce2e8a0320f9295744b692c456b665c90b",
-                "reference": "95a684ce2e8a0320f9295744b692c456b665c90b",
+                "url": "https://api.github.com/repos/drupal/core-recommended/zipball/d80a6d185166bfd4526d16b1ccd2531afc88ec12",
+                "reference": "d80a6d185166bfd4526d16b1ccd2531afc88ec12",
                 "shasum": ""
             },
             "require": {
@@ -6943,7 +6943,7 @@
                 "composer/semver": "~3.4.4",
                 "doctrine/deprecations": "~1.1.5",
                 "doctrine/lexer": "~2.1.1",
-                "drupal/core": "10.6.22",
+                "drupal/core": "10.6.23",
                 "egulias/email-validator": "~4.0.4",
                 "masterminds/html5": "~2.10.0",
                 "mck89/peast": "~v1.17.4",
@@ -6992,10 +6992,10 @@
             ],
             "description": "Core and its dependencies with known-compatible minor versions. Require this project INSTEAD OF drupal/core.",
             "support": {
-                "source": "https://github.com/drupal/core-recommended/tree/10.6.22"
+                "source": "https://github.com/drupal/core-recommended/tree/10.6.23"
             },
-            "time": "2026-11-18T14:44:58+00:00",
-            "published-time": "2026-11-18T17:18:18+00:00"
+            "time": "2026-11-25T16:43:28+00:00",
+            "published-time": "2026-11-25T17:36:20+00:00"
         },
         {
             "name": "drupal/cshs",
@@ -12704,51 +12704,6 @@
                 "source": "https://git.drupalcode.org/project/leave_confirm"
             },
             "published-time": "2025-12-10T06:05:50+00:00"
-        },
-        {
-            "name": "drupal/legal",
-            "version": "3.0.3",
-            "source": {
-                "type": "git",
-                "url": "https://git.drupalcode.org/project/legal.git",
-                "reference": "3.0.3"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/legal-3.0.3.zip",
-                "reference": "3.0.3",
-                "shasum": "3c19a01e45eba0879f1837f3db45d9355f188cc4"
-            },
-            "require": {
-                "drupal/core": "^8.9 || ^9 || ^10 || ^11"
-            },
-            "type": "drupal-module",
-            "extra": {
-                "drupal": {
-                    "version": "3.0.3",
-                    "datestamp": "1727782339",
-                    "security-coverage": {
-                        "status": "covered",
-                        "message": "Covered by Drupal's security advisory policy"
-                    }
-                }
-            },
-            "notification-url": "https://packages.drupal.org/8/downloads",
-            "license": [
-                "GPL-2.0+"
-            ],
-            "authors": [
-                {
-                    "name": "robert castelo",
-                    "homepage": "https://www.drupal.org/user/3555"
-                }
-            ],
-            "description": "Display Terms and Conditions statement on the registration page.",
-            "homepage": "https://www.drupal.org/project/legal",
-            "support": {
-                "source": "https://git.drupalcode.org/project/legal"
-            },
-            "published-time": "2024-10-01T11:32:14+00:00"
         },
         {
             "name": "drupal/libraries",
