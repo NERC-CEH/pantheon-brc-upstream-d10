@@ -875,6 +875,12 @@ body {
     text-decoration: line-through;
     color: red;
   }
+  .preview-output {
+    position: relative;
+  }
+  .preview-output.is-loading > :not(.preview-loading) {
+    visibility: hidden;
+  }
   .preview-messages {
     display: flex;
     align-items: flex-start;
@@ -960,5 +966,22 @@ body {
       animation-duration: 4s;
       animation-iteration-count: infinite;
     }
+  }
+}
+
+.whole-table-progress {
+  margin-top: 15px;
+  text-align: center;
+  progress {
+    display: block;
+    margin: 0 auto;
+    width: 100%;
+  }
+  span {
+    display: block;
+    margin-top: 5px;
+  }
+  &.error {
+    color: #a00;
   }
 }

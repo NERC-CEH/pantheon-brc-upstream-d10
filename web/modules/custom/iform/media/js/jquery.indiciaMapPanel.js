@@ -571,10 +571,10 @@ var destroyAllFeatures;
           $('#' + opts.srefId).val(
             $('#' + opts.srefLatId)
               .val()
-              .trim(),
-          ) +
-            ', ' +
-            $(this).val().trim();
+              .trim() +
+              ', ' +
+              $(this).val().trim(),
+          );
           _handleEnteredSref($('#' + opts.srefId).val(), div);
         }
       });
@@ -1329,10 +1329,10 @@ var destroyAllFeatures;
         var parts = [];
         var deduped = [];
         if (data && data.copyrightText) {
-          parts.push($.trim(data.copyrightText));
+          parts.push(String(data.copyrightText).trim());
         }
         if (data && data.documentInfo && data.documentInfo.Credits) {
-          parts.push($.trim(data.documentInfo.Credits));
+          parts.push(String(data.documentInfo.Credits).trim());
         }
         $.each(parts, function () {
           if (this && $.inArray(this, deduped) === -1) {
@@ -2243,7 +2243,7 @@ var destroyAllFeatures;
             if (this.hoverControl !== null) {
               this.hoverControl.deactivate();
             }
-            if ($('#click-buffer:visible')) {
+            if ($('#click-buffer:visible').length) {
               $('#click-buffer').hide();
             }
             //If the map is setup to use popups, then we need to switch off popups when moving to use a different tool icon
@@ -3596,7 +3596,7 @@ var destroyAllFeatures;
     }
 
     function deactivateDrawControl(div, ctrl) {
-      if ($('#click-buffer:visible')) {
+      if ($('#click-buffer:visible').length) {
         $('#click-buffer').hide();
       }
       // Continue with the deactivation.
@@ -3872,11 +3872,13 @@ var destroyAllFeatures;
         var helpbar,
           helptext = [];
         if (
-          $.inArray('panZoom', this.settings.standardControls) ||
-          $.inArray('panZoomBar', this.settings.standardControls)
+          $.inArray('panZoom', this.settings.standardControls) !== -1 ||
+          $.inArray('panZoomBar', this.settings.standardControls) !== -1
         ) {
           helptext.push(this.settings.hlpPanZoomButtons);
-        } else if ($.inArray('zoom', this.settings.standardControls)) {
+        } else if (
+          $.inArray('zoom', this.settings.standardControls) !== -1
+        ) {
           helptext.push(this.settings.hlpZoomButtons);
         } else {
           helptext.push(this.settings.hlpPanZoom);

@@ -129,6 +129,21 @@ table.species-grid .footable-row-detail-name {
   padding-left: 0.5em;
 }
 
+.speciesmap-toolbar {
+  background-color: #f1f1f1;
+  color: #444444;
+  border: 1px solid #d8d8d8;
+  border-radius: 4px;
+}
+.speciesmap-toolbar button {
+  margin: 8px;
+}
+.speciesmap-toolbar button.speciesmap-mode-active {
+  background-color: #2c7bb6;
+  border-color: #2c7bb6;
+  color: #ffffff;
+}
+
 #new-taxon-form {
   max-width: 600px;
 }
@@ -1793,6 +1808,12 @@ body > .loading-spinner {
   text-decoration: line-through;
   color: red;
 }
+.bulk-editor-dlg .preview-output {
+  position: relative;
+}
+.bulk-editor-dlg .preview-output.is-loading > :not(.preview-loading) {
+  visibility: hidden;
+}
 .bulk-editor-dlg .preview-messages {
   display: flex;
   align-items: flex-start;
@@ -1882,6 +1903,23 @@ body > .loading-spinner {
   animation-iteration-count: infinite;
 }
 
+.whole-table-progress {
+  margin-top: 15px;
+  text-align: center;
+}
+.whole-table-progress progress {
+  display: block;
+  margin: 0 auto;
+  width: 100%;
+}
+.whole-table-progress span {
+  display: block;
+  margin-top: 5px;
+}
+.whole-table-progress.error {
+  color: #a00;
+}
+
 /* Progress spinner */
 .progress-circle-container {
   width: 180px;
@@ -1913,7 +1951,7 @@ body > .loading-spinner {
 }
 
 /* Shim for supporting Bootstrap 3 inline forms */
-.form-inline .form-control, .form-inline * {
+.form-inline .form-control, .form-inline *:not(legend):not([type=checkbox]) {
   display: inline-block;
   width: auto;
   vertical-align: middle;
@@ -1941,10 +1979,14 @@ body > .loading-spinner {
 }
 
 /* Tweak spacing for checkbox label before as BS defaults expect after. */
-.form-check-label-before {
+.checkbox-label-before {
   padding-left: 0;
 }
-.form-check-label-before .form-check-input {
+.checkbox-label-before.form-check {
+  padding-left: 0;
+  padding-right: 1.5em;
+}
+.checkbox-label-before.form-check .form-check-input {
   float: none;
   margin-left: 8px;
   margin-right: 0;
@@ -2392,6 +2434,13 @@ div.fancy-dialog-content {
   max-width: 90%;
   text-align: center;
   pointer-events: none;
+}
+
+button.show-classifier {
+  margin: 8px 0;
+}
+button.show-classifier i {
+  margin-right: 8px;
 }
 
 /* Image classifier info panels. */

@@ -177,18 +177,20 @@ indiciaData.queuedClassificationResponses = [];
     let nrPosts;
     let nrSuccess = 0;
     let nrFail = 0;
+    let userCancelled = false;
     let createPostCompletion = function() {
       let completed = false;
-      return function() {
+      return function(cancelled = false) {
         if (completed) {
           return;
         }
         completed = true;
+        userCancelled = userCancelled || cancelled;
         nrPosts--;
         if (nrPosts === 0) {
           // Put up a jQueryUI dialog saying we are done.
           // We could add something about number of successes and failures.
-          showDialog(div, 'dialogEnd');
+          showDialog(div, userCancelled ? 'dialogCancelled' : 'dialogEnd');
         }
       };
     };
@@ -353,7 +355,7 @@ indiciaData.queuedClassificationResponses = [];
       okButton: null,
       callbackCancel: function() {
         processQueue();
-        completePost();
+        completePost(true);
       }
     });
     $('.user-selectable-suggestion').on('click', function(e) {
@@ -643,6 +645,7 @@ indiciaData.queuedClassificationResponses = [];
     const $searchInput = $('#' + $.escapeSelector(controlId + ':taxon'));
     $hiddenInput.val(prediction.taxa_taxon_list_id);
     $searchInput.val(prediction.taxon);
+    $hiddenInput.trigger('change', prediction);
     moveImagesIntoRecord(div, null, files, prediction.probability);
     return $hiddenInput.closest('form');
   }
@@ -664,9 +667,8 @@ indiciaData.queuedClassificationResponses = [];
     var nameRoot;
     if (div.settings.mode.includes('checklist')) {
       // List of records form.
-      // Test to see if there is already an image for this row.
-      if (!$row.next().hasClass('image-row')) {
-        // If not, trigger the event to add an image row.
+      // Add an uploader only when the next row does not already have one.
+      if (!$row.next().find('div.filelist').length) {
         $row.find('.add-media-link').trigger('click');
       }
       // Locate the file list in the image row where we move the files.

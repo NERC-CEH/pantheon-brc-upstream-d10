@@ -225,13 +225,13 @@
       if (div.settings.offset !== 0) {
         pagerContent += '<a class="pag-prev pager-button" rel="nofollow" href="#">previous</a> ';
       } else {
-        pagerContent += '<span class="pag-prev pager-button ui-state-disabled">previous</span> ';
+        pagerContent += '<span class="pag-prev pager-button ui-state-disabled" aria-disabled="true">previous</span> ';
       }
 
       if (hasMore) {
         pagerContent += '<a class="pag-next pager-button" rel="nofollow" href="#">next</a>';
       } else {
-        pagerContent += '<span class="pag-next pager-button ui-state-disabled">next</span>';
+        pagerContent += '<span class="pag-next pager-button ui-state-disabled" aria-disabled="true">next</span>';
       }
       if (div.settings.offset !== 0 || hasMore) {
         pager.append(pagerContent);
@@ -247,23 +247,23 @@
         pagerContent = pagerContent.replace('{prev}', '<a class="pag-prev pager-button" rel="nofollow" href="#">' + div.settings.langPrev + '</a> ');
         pagerContent = pagerContent.replace('{first}', '<a class="pag-first pager-button" rel="nofollow" href="#">' + div.settings.langFirst + '</a> ');
       } else {
-        pagerContent = pagerContent.replace('{prev}', '<span class="pag-prev pager-button ui-state-disabled">' + div.settings.langPrev + '</span> ');
-        pagerContent = pagerContent.replace('{first}', '<span class="pag-first pager-button ui-state-disabled">' + div.settings.langFirst + '</span> ');
+        pagerContent = pagerContent.replace('{prev}', '<span class="pag-prev pager-button ui-state-disabled" aria-disabled="true">' + div.settings.langPrev + '</span> ');
+        pagerContent = pagerContent.replace('{first}', '<span class="pag-first pager-button ui-state-disabled" aria-disabled="true">' + div.settings.langFirst + '</span> ');
       }
 
       if (hasMore) {
         pagerContent = pagerContent.replace('{next}', '<a class="pag-next pager-button" rel="nofollow" href="#">' + div.settings.langNext + '</a> ');
         pagerContent = pagerContent.replace('{last}', '<a class="pag-last pager-button" rel="nofollow" href="#">' + div.settings.langLast + '</a> ');
       } else {
-        pagerContent = pagerContent.replace('{next}', '<span class="pag-next pager-button ui-state-disabled">' + div.settings.langNext + '</span> ');
-        pagerContent = pagerContent.replace('{last}', '<span class="pag-last pager-button ui-state-disabled">' + div.settings.langLast + '</span> ');
+        pagerContent = pagerContent.replace('{next}', '<span class="pag-next pager-button ui-state-disabled" aria-disabled="true">' + div.settings.langNext + '</span> ');
+        pagerContent = pagerContent.replace('{last}', '<span class="pag-last pager-button ui-state-disabled" aria-disabled="true">' + div.settings.langLast + '</span> ');
       }
 
       for (page = Math.max(1, div.settings.offset/div.settings.itemsPerPage - 4);
           page <= Math.min(div.settings.offset/div.settings.itemsPerPage + 6, Math.ceil(div.settings.recordCount / div.settings.itemsPerPage));
           page += 1) {
         if (page === div.settings.offset / div.settings.itemsPerPage + 1) {
-          pagelist += '<span class="pag-page pager-button ui-state-disabled" id="page-' + div.settings.id + '-' + page + '">' + page + '</span> ';
+          pagelist += '<span class="pag-page pager-button ui-state-disabled" aria-current="page" id="page-' + div.settings.id + '-' + page + '">' + page + '</span> ';
         } else {
           pagelist += '<a href="#" class="pag-page pager-button" rel="nofollow" id="page-' + div.settings.id + '-' + page + '">' + page + '</a> ';
         }

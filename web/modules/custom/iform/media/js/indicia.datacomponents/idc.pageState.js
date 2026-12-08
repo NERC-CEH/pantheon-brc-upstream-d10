@@ -362,7 +362,8 @@
     var controls = useDefaults ? $(customFilterControlSelector) : getPersistedCustomFilterControls();
     controls.each(function eachFilterControl() {
       var value = $(this).val();
-      if (useDefaults && this.tagName === 'SELECT') {
+     
+      if (useDefaults && this.tagName === 'SELECT' ) {    
         value = $(this).find('option').filter(function defaultOption() {
           return this.defaultSelected;
         }).map(function defaultOptionValue() {
@@ -371,6 +372,7 @@
         if (!this.multiple) {
           value = value.length > 0 ? value[0] : '';
         }
+             
       }
       else if (useDefaults && (this.tagName === 'INPUT' || this.tagName === 'TEXTAREA')) {
         value = this.defaultValue;
@@ -378,6 +380,11 @@
       var controlState = {
         value: value
       };
+
+      if (this.tagName === 'SELECT') {
+        controlState.selectedIndex = this.selectedIndex;
+      }          
+          
       if ($(this).is(':checkbox, :radio')) {
         controlState.checked = useDefaults ? this.defaultChecked : $(this).is(':checked');
       }
@@ -413,6 +420,18 @@
       if (this.tagName === 'SELECT' && this.selectedIndex === -1 && this.options.length) {
         this.selectedIndex = 0;
       }
+
+      if (
+        this.tagName === 'SELECT' &&
+        Object.prototype.hasOwnProperty.call(controlState, 'selectedIndex')
+      ) {
+        this.selectedIndex = controlState.selectedIndex;
+      } else {
+        $control.val(
+          resetLocations && isLocationControl ? '' : controlState.value
+        );
+      }
+
       if (isLocationControl && !resetLocations) {
         indiciaData.restoredEsLocationFilterValues[this.id] = controlState.value;
       }
